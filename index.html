@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vía Libre CR · Práctica examen teórico de conducir</title>
+<meta name="description" content="Estudiá gratis para el examen teórico de conducir de Costa Rica: cursos por capítulo, simulacros con puntuación y videos explicativos.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23F4C430%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 text-anchor=%22middle%22>🛣️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="road-top" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#" data-tab-target="inicio">
+      <span class="brand-mark">VL</span>
+      <span class="brand-text">Vía Libre <em>CR</em></span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Secciones principales">
+      <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab-target="inicio">Cursos</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab-target="practicar">Practicar</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab-target="videos">Videos</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== TAB: CURSOS ===================== -->
+  <section id="inicio" class="tab-panel is-active" role="tabpanel">
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Manual del Conductor COSEVI 2026</p>
+        <h1>Sacá tu licencia sin sorpresas en el examen teórico.</h1>
+        <p class="hero-sub">Seis capítulos organizados igual que el temario oficial del MOPT/COSEVI, un simulacro cronometrado con nota mínima real (70%) y video explicaciones. Todo gratis, todo en el navegador.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-tab-target="practicar" data-quiz-start="simulacro">Iniciar simulacro de 40 preguntas</button>
+          <button class="btn btn-ghost" data-scroll-target="#capitulos">Ver los capítulos</button>
+        </div>
+      </div>
+      <div class="hero-panel" aria-hidden="true">
+        <div class="dash">
+          <div class="dash-dial">
+            <span class="dash-number">70</span>
+            <span class="dash-unit">% mínimo para aprobar</span>
+          </div>
+          <ul class="dash-list">
+            <li><span>Preguntas en el examen real</span><strong>40</strong></li>
+            <li><span>Aciertos necesarios</span><strong>28 / 40</strong></li>
+            <li><span>Si reprobás, esperá</span><strong>20 días hábiles</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="capitulos" class="chapters">
+      <div class="section-heading chapters-heading">
+        <div>
+          <h2>Los 6 capítulos del temario oficial</h2>
+          <p>Cada capítulo trae un resumen para leer, una ilustración, preguntas rápidas de verificación y un botón directo al simulacro de práctica de ese tema.</p>
+        </div>
+        <a class="btn btn-ghost pdf-download" href="assets/manual-via-libre-cr.pdf" download>
+          ⬇ Descargar manual resumen (PDF)
+        </a>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"><!-- inyectado por app.js --></div>
+    </section>
+
+  </section>
+
+  <!-- ===================== TAB: PRACTICAR ===================== -->
+  <section id="practicar" class="tab-panel" role="tabpanel">
+
+    <div id="quizSetup" class="quiz-setup">
+      <div class="section-heading">
+        <h2>Practicá como si fuera el examen real</h2>
+        <p>Elegí un capítulo para reforzar un tema puntual, o corré el simulacro completo de 40 preguntas con la misma nota mínima que exige el COSEVI.</p>
+      </div>
+
+      <div class="setup-grid">
+        <button class="setup-card is-featured" data-quiz-start="simulacro">
+          <span class="setup-card-tag">Simulacro oficial</span>
+          <span class="setup-card-title">40 preguntas · nota mínima 70%</span>
+          <span class="setup-card-desc">Mezcla de los 6 capítulos, igual que la prueba real del MOPT.</span>
+        </button>
+        <button class="setup-card" data-quiz-start="rapido">
+          <span class="setup-card-tag">Repaso rápido</span>
+          <span class="setup-card-title">15 preguntas al azar</span>
+          <span class="setup-card-desc">Ideal para una sesión corta de repaso general.</span>
+        </button>
+      </div>
+
+      <h3 class="setup-subheading">O practicá un capítulo a la vez</h3>
+      <div class="setup-chapters" id="quizChapterButtons"><!-- inyectado por app.js --></div>
+    </div>
+
+    <div id="quizRunner" class="quiz-runner" hidden>
+      <div class="quiz-progressbar">
+        <div class="quiz-progressbar-fill" id="quizProgressFill"></div>
+      </div>
+      <div class="quiz-meta">
+        <span id="quizTitle">Simulacro</span>
+        <span id="quizCounter">Pregunta 1 / 40</span>
+      </div>
+
+      <div class="quiz-card">
+        <p class="quiz-question" id="quizQuestion">—</p>
+        <div class="quiz-options" id="quizOptions"><!-- inyectado por app.js --></div>
+        <p class="quiz-explanation" id="quizExplanation" hidden></p>
+      </div>
+
+      <div class="quiz-controls">
+        <button class="btn btn-ghost" id="quizQuit">Salir</button>
+        <button class="btn btn-primary" id="quizNext" disabled>Siguiente</button>
+      </div>
+    </div>
+
+    <div id="quizResults" class="quiz-results" hidden>
+      <div class="results-score">
+        <div class="results-ring" id="resultsRing">
+          <span class="results-ring-num" id="resultsPercent">0%</span>
+        </div>
+        <p class="results-verdict" id="resultsVerdict">—</p>
+        <p class="results-detail" id="resultsDetail">—</p>
+      </div>
+
+      <div class="results-breakdown" id="resultsBreakdown"><!-- inyectado por app.js --></div>
+
+      <div class="quiz-controls">
+        <button class="btn btn-ghost" id="resultsBack">Volver al menú</button>
+        <button class="btn btn-primary" id="resultsRetry">Reintentar</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================== TAB: VIDEOS ===================== -->
+  <section id="videos" class="tab-panel" role="tabpanel">
+    <div class="section-heading">
+      <h2>Video explicaciones</h2>
+      <p>Contenido en video para repasar señales, capítulos del manual e ítems de práctica. Se abre en YouTube.</p>
+    </div>
+    <div class="video-grid" id="videoGrid"><!-- inyectado por app.js --></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Vía Libre CR es un proyecto de estudio independiente, no es un producto oficial del MOPT ni del COSEVI. Confirmá siempre la información contra el Manual del Conductor vigente antes de tu examen.</p>
+  </div>
+</footer>
+
+<script src="js/icons.js"></script>
+<script src="js/illustrations.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
